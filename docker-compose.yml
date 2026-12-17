@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: codechella-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: codechella_db
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+    ports:
+      - "5435:5432"
+    volumes:
+      - codechella-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres} -d codechella_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  codechella-pgdata:
