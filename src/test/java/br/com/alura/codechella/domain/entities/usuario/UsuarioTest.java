@@ -27,7 +27,7 @@ public class UsuarioTest {
 
         Assertions.assertEquals("Emily Recife", usuario.getNome());
 
-        usuario = fabrica.incluiEndereço("01001-000", "123", "Apto 101");
+        usuario = fabrica.incluiEndereco("01001-000", "123", "Apto 101");
     }
 
 }

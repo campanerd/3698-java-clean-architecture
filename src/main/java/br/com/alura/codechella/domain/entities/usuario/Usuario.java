@@ -26,7 +26,6 @@ public class Usuario {
             throw new IllegalArgumentException("Cpf no padrão incorreto!");
         }
 
-        this.id = id;
         this.cpf = cpf;
         this.nome = nome;
         this.nascimento = nascimento;
