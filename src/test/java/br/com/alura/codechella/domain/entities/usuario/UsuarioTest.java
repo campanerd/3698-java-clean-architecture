@@ -16,4 +16,18 @@ public class UsuarioTest {
                         "email@email.com"));
 
     }
+
+    @Test
+    public void deveCriarUsuarioUsandoFabricDeUsuario(){
+        FabricaDeUsuario fabrica = new FabricaDeUsuario();
+        Usuario usuario = fabrica.comNomeCpfNascimento(
+                "Emily Recife",
+                "123.456.789-00",
+                LocalDate.parse("1990-09-08"));
+
+        Assertions.assertEquals("Emily Recife", usuario.getNome());
+
+        usuario = fabrica.incluiEndereço("01001-000", "123", "Apto 101");
+    }
+
 }
