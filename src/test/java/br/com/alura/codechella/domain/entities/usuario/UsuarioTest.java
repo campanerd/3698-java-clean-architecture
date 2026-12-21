@@ -18,7 +18,7 @@ public class UsuarioTest {
     }
 
     @Test
-    public void deveCriarUsuarioUsandoFabricDeUsuario(){
+    public void deveCriarUsuarioUsandoFabricDeUsuario() {
         FabricaDeUsuario fabrica = new FabricaDeUsuario();
         Usuario usuario = fabrica.comNomeCpfNascimento(
                 "Emily Recife",
@@ -32,4 +32,15 @@ public class UsuarioTest {
         Assertions.assertEquals("Apto 101", usuario.getEndereco().getComplemento());
     }
 
+    @Test
+    public void naoDeveCadastrarUsuarioComMenosDe18anos() {
+
+        LocalDate dataNascimento = LocalDate.now().minusYears(17);
+
+        IllegalArgumentException exception = Assertions.assertThrows(IllegalArgumentException.class, () -> {
+            new Usuario("123.456.789-00", "Ana Julia Sales", dataNascimento, "naju@example.com");
+        });
+
+        Assertions.assertEquals("Menor de idade nao cola aqui nao!", exception.getMessage());
+    }
 }
