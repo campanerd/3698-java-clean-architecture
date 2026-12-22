@@ -30,4 +30,12 @@ public class RepositorioDeUsuarioJpa implements RepositorioDeUsuario {
        // return repositorio.findAll();
         return null;
     }
+
+    @Override
+    public Usuario alterarUsuario(String cpf, String email) {
+        UsuarioEntity entity = repositorio.findByCpf(cpf);
+        entity.setEmail(email);
+        repositorio.save(entity);
+        return mapper.toDomain(entity);
+    }
 }
