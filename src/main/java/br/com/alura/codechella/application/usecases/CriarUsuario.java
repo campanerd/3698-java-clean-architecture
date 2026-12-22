@@ -12,7 +12,7 @@ public class CriarUsuario {
     }
 
     public Usuario cadastrarUsuario(Usuario usuario) {
-        return repository.save(usuario);
+        return repositorio.cadastrarUsuario(usuario);
     }
 
 }
